@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// Halaman QR Bayar: menampilkan gambar QR (PNG) milik kamu.
 class QrPayScreen extends StatelessWidget {
   const QrPayScreen({super.key});
 
   static const Color _red = Color(0xFFB71C1C);
 
-  /// Lokasi file QR. Ganti jika nama / foldernya berbeda.
-  /// Pastikan folder ini sudah didaftarkan di pubspec.yaml (bagian assets).
   static const String qrAsset = 'assets/images/qr/qr_bayar.png';
 
   @override
@@ -58,7 +55,6 @@ class QrPayScreen extends StatelessWidget {
                     width: 270,
                     height: 270,
                     fit: BoxFit.contain,
-                    // Kalau file belum ada, tampilkan pengganti (tidak crash)
                     errorBuilder: (context, error, stack) => Container(
                       width: 270,
                       height: 270,

@@ -9,6 +9,7 @@ import 'pitstop_pay_screen.dart';
 import 'points_screen.dart';
 import 'settings_screen.dart';
 import 'voucher_screen.dart';
+import 'profile_grup.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -338,6 +339,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const PointsScreen()),
+                );
+              }),
+
+              _menu(isDark, Icons.groups_outlined, 'Pegawai', () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ProfileGrupScreen()),
                 );
               }),
 

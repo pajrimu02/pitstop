@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-/// Satu voucher (dipakai di halaman klaim & "Voucher Saya").
 class VoucherItem {
   final String id;
   final String title;
@@ -17,14 +16,10 @@ class VoucherItem {
   });
 }
 
-/// Data bersama: saldo PitStop Pay, poin, dan voucher milik pengguna.
-/// Semua halaman (Beranda, PitStop Pay, Poin, Voucher) membaca dari sini,
-/// jadi kalau satu berubah, yang lain ikut berubah.
 class WalletData extends ChangeNotifier {
   WalletData._();
   static final WalletData instance = WalletData._();
 
-  /// Voucher yang bisa diklaim di halaman Voucher (beranda).
   static const List<VoucherItem> catalog = [
     VoucherItem(
       id: 'V1',
@@ -63,7 +58,6 @@ class WalletData extends ChangeNotifier {
     ),
   ];
 
-  // --- Data awal (sama dengan yang tadinya ada di halaman profil) ---
   int _points = 250;
   int _saldo = 125000;
   bool _payActive = true;
@@ -76,10 +70,8 @@ class WalletData extends ChangeNotifier {
   String get saldoText => formatRupiah(_saldo);
   List<VoucherItem> get myVouchers => List.unmodifiable(_myVouchers);
 
-  // --- Voucher ---
   bool isClaimed(String id) => _myVouchers.any((v) => v.id == id);
 
-  /// Klaim voucher. Hanya bisa sekali: kalau sudah pernah, mengembalikan false.
   bool claimVoucher(VoucherItem v) {
     if (isClaimed(v.id)) return false;
     _myVouchers.insert(0, v);
@@ -87,9 +79,6 @@ class WalletData extends ChangeNotifier {
     return true;
   }
 
-  // --- Poin ---
-  /// Tukar poin dengan hadiah. Hadiah masuk ke "Voucher Saya".
-  /// Mengembalikan false kalau poin tidak cukup.
   bool redeemReward(String name, int cost) {
     if (_points < cost) return false;
     _points -= cost;

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../screens/wallet_data.dart';
 
-/// Halaman klaim voucher (dibuka dari beranda).
-/// Voucher hanya bisa diklaim SEKALI dan langsung masuk ke Profil > Voucher Saya.
 class VoucherClaimScreen extends StatelessWidget {
   const VoucherClaimScreen({super.key});
 

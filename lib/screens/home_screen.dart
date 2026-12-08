@@ -158,9 +158,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // HEADER
-  // ---------------------------------------------------------------------------
   Widget _buildHeader() {
     return Row(
       children: [
@@ -214,9 +211,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // BANNER (tetap, 1 saja) + PENCARIAN
-  // ---------------------------------------------------------------------------
   Widget _buildBannerWithSearch() {
     return Stack(
       clipBehavior: Clip.none,
@@ -297,9 +291,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // KOLOM PENCARIAN
-  // ---------------------------------------------------------------------------
   Widget _buildSearch() {
     return Material(
       elevation: 3,
@@ -324,9 +315,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // KARTU REWARD: PitStop Pay | Level + Poin | Scan QR + strip voucher
-  // ---------------------------------------------------------------------------
   Widget _buildRewardCard() {
     final wallet = WalletData.instance;
     return Container(
@@ -511,9 +499,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ---------------------------------------------------------------------------
-  // ITEM KATEGORI
-  // ---------------------------------------------------------------------------
   Widget _category(IconData icon, String name, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
